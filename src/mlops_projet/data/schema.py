@@ -60,6 +60,11 @@ bank_schema = pa.DataFrameSchema(
         "poutcome": pa.Column(str, pa.Check.isin(["success", "failure", "other", "unknown"])),
         "y": pa.Column(str, pa.Check.isin(OUI_NON)),
     },
+    # règle entre colonnes : jamais contacté (pdays = -1) si et seulement si aucun contact passé
+    checks=pa.Check(
+        lambda df: (df["pdays"] == -1) == (df["previous"] == 0),
+        name="pdays_coherent_avec_previous",
+    ),
     strict=True,  # aucune colonne en plus, aucune en moins
 )
 
