@@ -32,3 +32,10 @@ def test_cible_inconnue(df):
     casse.loc[0, "y"] = "peut-etre"
     with pytest.raises(pa.errors.SchemaErrors):
         validate_bank_data(casse)
+
+
+def test_contact_passe_incoherent(df):
+    casse = df.copy()
+    casse.loc[0, "previous"] = 3  # pdays vaut -1 : « jamais contacté », mais 3 contacts passés
+    with pytest.raises(pa.errors.SchemaErrors):
+        validate_bank_data(casse)
