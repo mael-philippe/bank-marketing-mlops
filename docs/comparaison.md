@@ -52,3 +52,18 @@ hgb, car c'est le moins cher sur la validation. Il a aussi la meilleure PR AUC e
 
 Le test doit rester jamais utilisé pour décider, sinon le coût annoncé n'est plus une estimation
 honnête de ce qui arrivera sur de nouveaux clients.
+
+## Séance 4 — Registre de modèles
+
+### 1. Pourquoi l'API chargera-t-elle `@champion`, et non « version 2 » ?
+
+`@champion` est une étiquette que l'on déplace. Quand un meilleur modèle arrive, on la pose sur la
+nouvelle version et l'API le sert sans que son code change. Avec un numéro écrit en dur, il faudrait
+modifier, relire et redéployer le code à chaque nouveau modèle. Le numéro peut aussi différer d'un
+ordinateur à l'autre.
+
+### 2. Pourquoi le challenger doit-il être un autre type de modèle ?
+
+C'est la solution de secours. Deux versions du même algorithme font à peu près les mêmes erreurs et
+échouent ensemble. Un autre type de modèle apporte une vraie alternative si le champion se comporte
+mal en production, et une comparaison utile.
