@@ -34,3 +34,21 @@ On ne sait pas si le score continue de monter après 100. Il faut ajouter des va
 
 La validation sert à choisir le modèle et le seuil, le test à annoncer le résultat. Les utiliser pour
 régler les hyperparamètres donnerait un score trop optimiste.
+
+## Choix du modèle dans MLflow
+
+| Modèle | cout_val |
+|--------|---------:|
+| hgb    | 28 800 € |
+| rf     | 29 655 € |
+| logreg | 32 165 € |
+| knn    | 32 290 € |
+
+### 1. Modèle retenu
+
+hgb, car c'est le moins cher sur la validation. Il a aussi la meilleure PR AUC en validation croisée.
+
+### 2. Pourquoi choisir sur cout_val et pas cout_test
+
+Le test doit rester jamais utilisé pour décider, sinon le coût annoncé n'est plus une estimation
+honnête de ce qui arrivera sur de nouveaux clients.
