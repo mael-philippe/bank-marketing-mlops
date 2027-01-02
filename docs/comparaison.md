@@ -113,3 +113,22 @@ recherche du TP 3 avait retenu `learning_rate=0.05` (`max_depth=None` dans les d
 recherche à chaque réentraînement coûte du temps et rend les modèles moins comparables. On peut garder
 les meilleurs réglages connus et ne refaire la recherche que de temps en temps, ou quand le coût se
 dégrade malgré le réentraînement.
+
+## Séance 5 — API
+
+### 1. Pourquoi charger le modèle dans `lifespan` et pas dans `predict` ?
+
+Charger un modèle lit un fichier et reconstruit l'objet, ce qui est lent. Dans `lifespan`, on le fait
+une fois au démarrage. Dans `predict`, on le ferait à chaque requête. En plus, un modèle absent ou
+illisible empêche le service de démarrer, au lieu d'échouer au premier appel.
+
+### 2. Pourquoi préférer une erreur 422 pour `"job": "pilote"` ?
+
+Le pipeline ignorerait la catégorie inconnue et renverrait une probabilité qui a l'air normale, mais
+calculée sur une donnée fausse. Le conseiller prendrait une décision sans le savoir. L'erreur signale
+le problème tout de suite, à celui qui peut le corriger.
+
+### 3. Pourquoi `test_api.py` tourne-t-il dans la CI sans le registre MLflow ?
+
+La fixture entraîne un petit modèle sur l'échantillon commité, l'enregistre dans un dossier
+temporaire au même format, et fait pointer `api.DOSSIER` dessus.
